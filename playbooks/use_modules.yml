@@ -2,19 +2,21 @@
 - name: Test custom Ansible modules
   hosts: localhost
   connection: local
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
   tasks:
     - name: Use custom info module
-      info:
+      info:                  
       register: info_result
-    
-    - name: Use custom facts module  
-      facts:
+
+    - name: Use facts module  
+      facts:                  
       register: facts_result
-    
-    - name: Display custom info
+
+    - name: Display info
       debug:
         var: info_result
-    
+
     - name: Display custom facts
       debug:
         var: facts_result.ansible_facts.custom_system_facts
