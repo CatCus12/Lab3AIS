@@ -1,0 +1,20 @@
+---
+- name: Test custom Ansible modules
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Use custom info module
+      info:
+      register: info_result
+    
+    - name: Use custom facts module  
+      facts:
+      register: facts_result
+    
+    - name: Display custom info
+      debug:
+        var: info_result
+    
+    - name: Display custom facts
+      debug:
+        var: facts_result.ansible_facts.custom_system_facts
